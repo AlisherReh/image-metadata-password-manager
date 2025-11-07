@@ -1,0 +1,59 @@
+ <Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="350"
+        Width="500" Height="350"
+        x:Class="PasswordManager.MainWindow"
+        Title="HiddenKey"
+        FontFamily="Arial Black"
+        Icon="avares://PasswordManager/Assets/PasswordManager.png">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="HiddenKey" FontSize="18" HorizontalAlignment="Center" Margin="5"/>
+        <TabControl Grid.Row="1">
+             <TabItem Header="Store Password">
+                 <StackPanel Margin="5">
+                     <TextBlock Text="Select an image to store the password in:"/>
+                     <Button x:Name="SelectImageStoreButton" Content="Select Image" Margin="0,2"/>
+                     <TextBlock x:Name="SelectedImageStoreText" Text="No image selected"/>
+                     <TextBlock Text="Enter master password:"/>
+                     <TextBox x:Name="MasterPasswordStoreTextBox" PasswordChar="*" Margin="0,2"/>
+                     <TextBlock Text="Enter password to store:"/>
+                     <TextBox x:Name="PasswordTextBox" PasswordChar="*" Margin="0,2"/>
+                     <Button x:Name="StoreButton" Content="Store Password" Margin="0,5"/>
+                     <TextBlock x:Name="StoreStatusText" Text=""/>
+                 </StackPanel>
+             </TabItem>
+             <TabItem Header="Retrieve Password">
+                 <StackPanel Margin="5">
+                     <TextBlock Text="Select the image containing the password:"/>
+                     <Button x:Name="SelectImageRetrieveButton" Content="Select Image" Margin="0,2"/>
+                     <TextBlock x:Name="SelectedImageRetrieveText" Text="No image selected"/>
+                     <TextBlock Text="Enter master password:"/>
+                     <TextBox x:Name="MasterPasswordRetrieveTextBox" PasswordChar="*" Margin="0,2"/>
+                     <Button x:Name="RetrieveButton" Content="Retrieve Password" Margin="0,5"/>
+                     <TextBlock x:Name="RetrievedPasswordText" Text="" FontSize="16" FontWeight="Bold"/>
+                     <Button x:Name="CopyButton" Content="Copy Password" Margin="0,2" IsEnabled="False"/>
+                     <TextBlock x:Name="RetrieveStatusText" Text=""/>
+                 </StackPanel>
+             </TabItem>
+             <TabItem Header="Settings">
+                 <StackPanel Margin="5">
+                     <TextBlock x:Name="MasterPasswordStatusText" Text="Master password status: Not set"/>
+                     <TextBlock Text="Old master password (leave empty if setting for first time):"/>
+                     <TextBox x:Name="OldMasterPasswordTextBox" PasswordChar="*" Margin="0,2"/>
+                     <TextBlock Text="New master password:"/>
+                     <TextBox x:Name="NewMasterPasswordTextBox" PasswordChar="*" Margin="0,2"/>
+                     <TextBlock Text="Confirm new master password:"/>
+                     <TextBox x:Name="ConfirmNewMasterPasswordTextBox" PasswordChar="*" Margin="0,2"/>
+                     <Button x:Name="UpdateMasterPasswordButton" Content="Update Master Password" Margin="0,5"/>
+                     <TextBlock x:Name="SettingsStatusText" Text=""/>
+                 </StackPanel>
+             </TabItem>
+         </TabControl>
+    </Grid>
+</Window>
